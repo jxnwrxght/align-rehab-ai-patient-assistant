@@ -2,7 +2,7 @@
 
 **Live client project** · Chiropractic and rehab clinic in Takoma Park, MD · Built with n8n and the OpenAI API, hosted on Railway
 
-![Cappy answering questions on the Align Rehab Clinic website (test conversation, not a real patient)](images/cappy-on-clinic-website.png)
+![Cappy answering questions on the Align Rehab Clinic website (test conversation, not a real patient)](images/cappy-on-clinic-website.jpg)
 
 *Test conversation, not a real patient. Three messages from the automated test suite (Dec 4, 2026), shown together. The site in the background is alignrehabclinic.com.*
 
@@ -28,7 +28,7 @@ Every message goes through the same steps:
    - Scheduling requests go straight to the booking link.
 4. **Log it** to a Google Sheet so the clinic can see what kinds of questions come in and which ones need follow-up.
 
-![Phone view of a test conversation, with the route each message took](images/cappy-test-chat.png)
+![Phone view of a test conversation, with the route each message took](images/cappy-test-chat.jpg)
 
 ## Earning the owner's trust before launch
 
