@@ -16,7 +16,7 @@ He didn't need a fancy chatbot. He needed the routine questions handled well, th
 
 ## What I built
 
-Cappy is the clinic's website assistant. It answers patient inquiries 24/7, in English or Spanish, using only the clinic's own FAQ and pricing, and then points people to online booking in Jane App. That takes the routine questions off the owner's plate so he can focus on patient care and growing the practice.
+Cappy is the clinic's website assistant. It answers patient inquiries 24/7, in English or Spanish, using only the clinic's own FAQ and pricing, and then points people to online booking in Jane App. That way the owner no longer fields routine pricing and booking questions on his personal cell between patients.
 
 Every message goes through the same steps:
 
@@ -33,6 +33,16 @@ Every message goes through the same steps:
 ## Earning the owner's trust before launch
 
 A clinic can't afford a bot that makes things up. Before go-live I built an automated test runner that fires a list of tricky messages at the agent (emergencies, pregnancy questions, services the clinic doesn't offer, prices that aren't listed) and checks what comes back. The agent passed **30 of 30** of those edge-case tests before the owner signed off.
+
+## Judgment calls
+
+Some of the most important decisions were about what not to automate.
+
+- **Kept the bot off his text messages.** Most current patients reach Dr. Ari by text on his cell. An AI could have answered those too, but he texts his patients himself, and that personal touch is part of why they keep coming back. Cappy covers the website, where new visitors don't have his number yet, and the texting stays his.
+- **No promises nobody will keep.** No one at the clinic watches a dashboard, so Cappy never says "we'll get back to you." Every reply answers what it can and ends with the booking link.
+- **Plain rules over AI confidence.** In testing, the AI once rated numbness and tingling after a car accident as "not urgent," and another time reported 95% confidence on a message it never actually received. So emergencies and suspicious messages are caught by fixed keyword rules, and those rules always win over the AI's own judgment.
+- **Don't keep what patients write.** The log records the type of question, how it was handled and the time, never the patient's message, name or contact details.
+- **Don't trust a passing score blindly.** One test run crashed and the sheet quietly kept the old results, which looked like a pass. Now any test that doesn't run shows as MISSING instead.
 
 ## Results
 
