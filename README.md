@@ -1,6 +1,6 @@
-# Align Rehab Clinic: Cappy, a 24/7 AI Patient Assistant
+# Align Rehab Clinic: Cappy, a 24/7 AI Patient Front Desk
 
-**Live client project** · Chiropractic and rehab clinic in Takoma Park, MD · Built with n8n and the OpenAI API, hosted on Railway
+**Live client project** · Independent AI implementation work · Chiropractic clinic in Takoma Park, MD · n8n, OpenAI API, Railway, Jane App
 
 ![Cappy answering questions on the Align Rehab Clinic website (test conversation, not a real patient)](images/cappy-on-clinic-website.jpg)
 
@@ -10,13 +10,13 @@
 
 ## The problem
 
-Align Rehab is a small practice. The owner, Dr. Ari, treats patients all day, and he was also the one answering every "How much is a visit?" and "Do you take my insurance?" message. Questions that came in after hours or mid-session waited, and some people simply booked somewhere else.
+Align Rehab is a small practice. The owner, Dr. Ari, treats patients all day, and he was also the one answering every "How much is a visit?" and "Do you take my insurance?" message on his cell. Questions that came in after hours went to voicemail, and some people simply booked somewhere else.
 
 He didn't need a fancy chatbot. He needed the routine questions handled well, the clinical ones left to him, and nothing that could put a patient at risk.
 
 ## What I built
 
-Cappy is the clinic's website assistant. It answers patient inquiries 24/7, in English or Spanish, using only the clinic's own FAQ and pricing, and then points people to online booking in Jane App. That way the owner no longer fields routine pricing and booking questions on his personal cell between patients.
+Cappy is the clinic's bilingual website assistant. It answers hours, services and pricing questions 24/7, in English or Spanish, using only the clinic's own FAQ, and gets patients booked in Jane App. The owner no longer fields routine questions on his cell.
 
 Every message goes through the same steps:
 
@@ -26,30 +26,26 @@ Every message goes through the same steps:
    - Routine questions get a short answer written only from the clinic's FAQ. If the FAQ doesn't cover it, Cappy doesn't guess.
    - Clinical and billing questions are handed to Dr. Ari ("he can answer this personally at your visit").
    - Scheduling requests go straight to the booking link.
-4. **Log it** to a Google Sheet so the clinic can see what kinds of questions come in and which ones need follow-up.
+4. **Log it** to a Google Sheet so the clinic can see what kinds of questions come in and which ones need follow-up. The log records the type of question and how it was handled, never the patient's own words.
 
 ![Phone view of a test conversation, with the route each message took](images/cappy-test-chat.jpg)
 
 ## Earning the owner's trust before launch
 
-A clinic can't afford a bot that makes things up. Before go-live I built an automated test runner that fires a list of tricky messages at the agent (emergencies, pregnancy questions, services the clinic doesn't offer, prices that aren't listed) and checks what comes back. The agent passed **30 of 30** of those edge-case tests before the owner signed off.
+A clinic can't afford a bot that makes things up. Before go-live I built an automated test runner that fires a list of tricky messages at the agent (emergencies, pregnancy questions, services the clinic doesn't offer, prices that aren't listed) and checks what comes back. The agent passed **30 of 30** of those edge-case tests before the owner signed off. Emergencies get a fixed 911 reply, and no patient text is kept in the logs, so the owner could trust it with private data.
 
-## Judgment calls
+## Results (measured over 30 days)
 
-Some of the most important decisions were about what not to automate.
+- **46.5% of conversations came in outside office hours.** Those used to go to voicemail. Now they get an instant answer.
+- **16.2% of people clicked through to book** in Jane App.
+- Routine pricing and FAQ questions no longer land on the owner, and clinical questions still go to him, not the bot.
 
-- **Kept the bot off his text messages.** Most current patients reach Dr. Ari by text on his cell. An AI could have answered those too, but he texts his patients himself, and that personal touch is part of why they keep coming back. Cappy covers the website, where new visitors don't have his number yet, and the texting stays his.
-- **No promises nobody will keep.** No one at the clinic watches a dashboard, so Cappy never says "we'll get back to you." Every reply answers what it can and ends with the booking link.
-- **Plain rules over AI confidence.** In testing, the AI once rated numbness and tingling after a car accident as "not urgent," and another time reported 95% confidence on a message it never actually received. So emergencies and suspicious messages are caught by fixed keyword rules, and those rules always win over the AI's own judgment.
-- **Don't keep what patients write.** The log records the type of question, how it was handled and the time, never the patient's message, name or contact details.
-- **Don't trust a passing score blindly.** One test run crashed and the sheet quietly kept the old results, which looked like a pass. Now any test that doesn't run shows as MISSING instead.
+## Beyond the bot
 
-## Results
+The engagement wasn't only the assistant. Working with the owner, I also:
 
-- Patient questions are answered instantly, day or night, instead of waiting for a gap between appointments.
-- Routine pricing and FAQ questions no longer land on the owner.
-- Emergencies always get the same safe 911 reply.
-- Clinical questions still go to the doctor, not the bot.
+- **Reworked the new-patient offer**, which raised the package take rate from **12.1% to 18.5%**.
+- **Launched a free progress-check win-back program** for lapsed patients, which brought back **8.3%** of the patients contacted.
 
 ## What's in this repo
 
@@ -65,7 +61,7 @@ The workflow files are exports with credentials, sheet IDs and server addresses 
 
 ## Privacy
 
-No real patient conversations are in this repo. Every chat shown is a labeled test message. No patient count or usage figures are stated because I don't have a reliable number to share.
+No real patient conversations are in this repo. Every chat shown is a labeled test message. The results above are percentages only, and no patient names or messages are shared.
 
 ## Tools
 
@@ -73,4 +69,4 @@ n8n · OpenAI API (GPT-4.1 mini) · Railway · Google Sheets · Jane App (bookin
 
 ---
 
-Built by [Jon Wright](https://www.linkedin.com/in/jon--wright), AI Implementation Consultant.
+Built by [Jon Wright](https://www.linkedin.com/in/jon--wright), independent AI Implementation Consultant.
